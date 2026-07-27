@@ -39,8 +39,7 @@
   flex-wrap: wrap;
 }
 
-.nav-link,
-.logout-button {
+.nav-link {
   border: 0;
   border-radius: 999px;
   padding: 0.7rem 1rem;
@@ -54,11 +53,6 @@
 
 .nav-link--active {
   background: #0f766e;
-  color: white;
-}
-
-.logout-button {
-  background: #0f172a;
   color: white;
 }
 
