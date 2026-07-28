@@ -1,0 +1,26 @@
+<article class="post-card">
+  <div class="post-card__meta">
+    <div>
+      <h3>{{ post().author.firstName }} {{ post().author.lastName }}</h3>
+      <p>{{ post().createdAt }}</p>
+    </div>
+
+    <div class="post-card__stats">
+      <span>{{ post().likesCount }} like</span>
+
+      @if (post().isLiked) {
+      <span class="post-card__liked">Ti piace</span>
+      }
+    </div>
+  </div>
+
+  <p class="post-card__text">{{ post().text }}</p>
+
+  @if (post().imageUrl) {
+  <img
+    class="post-card__image"
+    [src]="post().imageUrl"
+    [alt]="'Immagine del post di ' + post().author.firstName + ' ' + post().author.lastName"
+  />
+  }
+</article>
