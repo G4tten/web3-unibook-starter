@@ -1,13 +1,30 @@
 :root {
-  color-scheme: light;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color-scheme: dark;
+
+  --chimera-bg: #020617;
+  --chimera-surface: #0f172a;
+  --chimera-surface-alt: #131b2e;
+  --chimera-border: #1e293b;
+  --chimera-border-strong: #334155;
+  --chimera-text: #dae2fd;
+  --chimera-text-muted: #94a3b8;
+  --chimera-primary: #a78bfa;
+  --chimera-primary-strong: #8b5cf6;
+  --chimera-primary-light: #c4b5fd;
+  --chimera-on-primary: #020617;
+  --chimera-secondary: #22d3ee;
+  --chimera-tertiary: #34d399;
+  --chimera-danger: #fca5a5;
+
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
+  --font-label: 'Space Mono', ui-monospace, 'Consolas', monospace;
+
+  font-family: var(--font-mono);
   line-height: 1.5;
   font-weight: 400;
-  color: #0f172a;
-  background:
-    radial-gradient(circle at top left, rgba(15, 118, 110, 0.14), transparent 32%),
-    radial-gradient(circle at top right, rgba(249, 115, 22, 0.12), transparent 28%),
-    linear-gradient(180deg, #f8fafc 0%, #ecfeff 100%);
+  color: var(--chimera-text);
+  background: var(--chimera-bg);
 }
 
 * {
@@ -21,6 +38,16 @@ body {
 
 body {
   margin: 0;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.12), transparent 32%),
+    radial-gradient(circle at 85% 8%, rgba(34, 211, 238, 0.08), transparent 30%),
+    var(--chimera-bg);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
 }
 
 button,
@@ -28,12 +55,18 @@ input,
 textarea,
 select {
   font: inherit;
+  color: inherit;
 }
 
 a {
-  color: inherit;
+  color: var(--chimera-primary);
 }
 
 button {
   touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--chimera-primary);
+  outline-offset: 2px;
 }
