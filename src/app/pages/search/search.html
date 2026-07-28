@@ -1,0 +1,55 @@
+<section class="search-page">
+  <header class="panel">
+    <p class="eyebrow">Ricerca</p>
+    <h1>Cerca utenti</h1>
+
+    <label class="search-field">
+      <span>Nome o cognome</span>
+      <input
+        type="search"
+        autocomplete="off"
+        placeholder="Cerca per nome o cognome..."
+        [value]="query()"
+        (input)="onQueryInput($event)"
+      />
+    </label>
+  </header>
+
+  <section class="panel" aria-live="polite" [attr.aria-busy]="isLoading()">
+    @if (isLoading()) {
+    <p class="status-box" role="status">Ricerca in corso...</p>
+    } @else if (error()) {
+    <div class="status-box status-box--error" role="alert">
+      <p>{{ error() }}</p>
+    </div>
+    } @else if (isEmpty()) {
+    <p class="status-box" role="status">Nessun utente trovato per "{{ query() }}".</p>
+    } @else if (results().length) {
+    <ul class="result-list">
+      @for (user of results(); track user.id) {
+      <li class="result-item">
+        @if (user.avatarUrl) {
+        <img
+          class="avatar"
+          [ngSrc]="user.avatarUrl"
+          width="48"
+          height="48"
+          alt="Avatar di {{ user.firstName }} {{ user.lastName }}"
+        />
+        } @else {
+        <div class="avatar avatar--placeholder" aria-hidden="true">
+          {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
+        </div>
+        }
+
+        <span class="result-name">{{ user.firstName }} {{ user.lastName }}</span>
+
+        <a class="button-secondary" [routerLink]="['/users', user.id]">Visita profilo</a>
+      </li>
+      }
+    </ul>
+    } @else {
+    <p class="status-box" role="status">Inizia a digitare per cercare un utente.</p>
+    }
+  </section>
+</section>
