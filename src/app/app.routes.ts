@@ -6,6 +6,7 @@ import { ProtectedLayout } from './layouts/protected-layout/protected-layout';
 import { Home } from './pages/home/home';
 import { Login } from './pages/login/login';
 import { Profile } from './pages/profile/profile';
+import { PublicProfile } from './pages/public-profile/public-profile';
 import { Register } from './pages/register/register';
 
 export const routes: Routes = [
@@ -41,6 +42,10 @@ export const routes: Routes = [
       {
         path: 'profile',
         component: Profile,
+      },
+      {
+        path: 'users/:id',
+        component: PublicProfile,
       },
     ],
   },

@@ -1,0 +1,74 @@
+<section class="public-profile-page" [attr.aria-busy]="isLoading()">
+  @if (isLoading() && !profile()) {
+  <p class="status-box" role="status">Caricamento profilo...</p>
+  } @else if (error()) {
+  <div class="status-box status-box--error" role="alert">
+    <p>{{ error() }}</p>
+    <button type="button" class="button-secondary" (click)="reload()">Riprova</button>
+  </div>
+  } @else if (isEmpty()) {
+  <p class="status-box" role="status">Utente non trovato.</p>
+  } @else if (profile(); as user) {
+  <header class="panel panel--identity">
+    <div class="identity-main">
+      @if (user.avatarUrl) {
+      <img
+        class="avatar"
+        [ngSrc]="user.avatarUrl"
+        width="96"
+        height="96"
+        alt="Avatar di {{ user.firstName }} {{ user.lastName }}"
+      />
+      } @else {
+      <div class="avatar avatar--placeholder" aria-hidden="true">
+        {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
+      </div>
+      }
+
+      <div class="identity-info">
+        <p class="eyebrow">Profilo pubblico</p>
+        <h1>{{ user.firstName }} {{ user.lastName }}</h1>
+        <p class="bio-display">{{ user.bio || 'Nessuna bio inserita.' }}</p>
+
+        <dl class="identity-meta">
+          <div>
+            <dt>Follower</dt>
+            <dd>{{ user.followersCount }}</dd>
+          </div>
+          <div>
+            <dt>Seguiti</dt>
+            <dd>{{ user.followingCount }}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    @if (!isOwnProfile()) {
+    <button
+      type="button"
+      class="button-secondary"
+      [class.button-secondary--active]="user.isFollowing"
+      [disabled]="isFollowPending()"
+      (click)="onToggleFollow()"
+    >
+      {{ user.isFollowing ? 'Smetti di seguire' : 'Segui' }}
+    </button>
+    }
+  </header>
+
+  <section class="panel" aria-labelledby="posts-heading">
+    <p class="eyebrow">Post</p>
+    <h2 id="posts-heading">Pubblicazioni</h2>
+
+    @if (posts().length) {
+    <div class="post-list">
+      @for (post of posts(); track post.id) {
+      <app-post-card [post]="post" />
+      }
+    </div>
+    } @else {
+    <p class="status-box" role="status">Nessun post pubblicato.</p>
+    }
+  </section>
+  }
+</section>
