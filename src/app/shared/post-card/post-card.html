@@ -16,10 +16,9 @@
 
   <p class="post-card__text">{{ post().text }}</p>
 
-  @if (post().imageUrl) {
-  <img
-    class="post-card__image"
-    [src]="post().imageUrl"
+  @if (post().imageUrl; as imageUrl) {
+  <app-expandable-image
+    [src]="imageUrl"
     [alt]="'Immagine del post di ' + post().author.firstName + ' ' + post().author.lastName"
   />
   }

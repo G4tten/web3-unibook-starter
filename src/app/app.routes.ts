@@ -8,6 +8,7 @@ import { Login } from './pages/login/login';
 import { Profile } from './pages/profile/profile';
 import { PublicProfile } from './pages/public-profile/public-profile';
 import { Register } from './pages/register/register';
+import { Search } from './pages/search/search';
 
 export const routes: Routes = [
   {
@@ -46,6 +47,10 @@ export const routes: Routes = [
       {
         path: 'users/:id',
         component: PublicProfile,
+      },
+      {
+        path: 'search',
+        component: Search,
       },
     ],
   },

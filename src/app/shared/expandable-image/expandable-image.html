@@ -1,0 +1,27 @@
+<button
+  type="button"
+  class="expandable-image-trigger"
+  (click)="open()"
+  #triggerButton
+  aria-haspopup="dialog"
+>
+  <img class="expandable-image" [src]="src()" [alt]="alt()" />
+</button>
+
+@if (isOpen()) {
+<div class="lightbox-backdrop" role="dialog" aria-modal="true" [attr.aria-label]="alt()">
+  <button type="button" class="lightbox-scrim" (click)="close()" aria-label="Chiudi immagine ingrandita"></button>
+
+  <button
+    type="button"
+    class="lightbox-close"
+    (click)="close()"
+    aria-label="Chiudi immagine ingrandita"
+    #closeButton
+  >
+    <i class="pi pi-times" aria-hidden="true"></i>
+  </button>
+
+  <img class="lightbox-image" [src]="src()" [alt]="alt()" />
+</div>
+}

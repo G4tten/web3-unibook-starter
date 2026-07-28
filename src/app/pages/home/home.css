@@ -146,6 +146,8 @@ ul {
 .feed-list {
   display: grid;
   gap: 1rem;
+  width: min(38rem, 100%);
+  margin: 0 auto;
 }
 
 .feed-card {
@@ -195,14 +197,6 @@ ul {
   color: var(--chimera-text);
   line-height: 1.6;
   white-space: pre-wrap;
-}
-
-.feed-card__image {
-  display: block;
-  width: 100%;
-  max-height: 24rem;
-  border: 1px solid var(--chimera-border);
-  object-fit: cover;
 }
 
 @media (max-width: 820px) {
