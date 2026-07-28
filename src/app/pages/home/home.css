@@ -5,40 +5,39 @@
 
 .panel {
   padding: 1.75rem;
-  border-radius: 1.6rem;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+  background: var(--chimera-surface);
+  border: 1px solid var(--chimera-border);
 }
 
 .eyebrow {
   margin: 0 0 0.5rem;
-  color: #0f766e;
+  color: var(--chimera-secondary);
+  font-family: var(--font-label);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 h1,
 h2 {
   margin: 0;
-  color: #0f172a;
+  color: var(--chimera-text);
 }
 
 h1 {
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  line-height: 1;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  line-height: 1.1;
 }
 
 h2 {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   margin-bottom: 1rem;
 }
 
 .copy {
   margin: 1rem 0 0;
-  color: #475569;
+  color: var(--chimera-text-muted);
   line-height: 1.7;
   max-width: 45rem;
 }
@@ -72,63 +71,72 @@ dl {
 }
 
 dt {
-  color: #64748b;
-  font-size: 0.88rem;
+  color: var(--chimera-text-muted);
+  font-family: var(--font-label);
+  font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 
 dd {
   margin: 0.2rem 0 0;
-  color: #0f172a;
-  font-weight: 700;
+  color: var(--chimera-text);
+  font-weight: 600;
+  font-family: var(--font-mono);
 }
 
 ul {
   padding-left: 1.2rem;
-  color: #334155;
+  color: var(--chimera-text-muted);
   display: grid;
   gap: 0.75rem;
 }
 
 .button-secondary {
-  border: 0;
-  border-radius: 999px;
-  padding: 0.75rem 1rem;
+  border: 1px solid var(--chimera-border-strong);
+  padding: 0.7rem 1rem;
   font: inherit;
+  font-family: var(--font-label);
+  font-size: 0.78rem;
   font-weight: 700;
-  color: #ffffff;
-  background: linear-gradient(135deg, #0f766e, #14b8a6);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--chimera-primary);
+  background: transparent;
   cursor: pointer;
 }
 
+.button-secondary:hover:not(:disabled) {
+  border-color: var(--chimera-primary);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+}
+
 .button-secondary:disabled {
-  opacity: 0.65;
+  opacity: 0.55;
   cursor: wait;
 }
 
 .status-inline {
   margin: 0 0 1rem;
-  color: #0f766e;
+  color: var(--chimera-secondary);
   font-weight: 700;
 }
 
 .status-box {
   margin: 0;
   padding: 1rem 1.1rem;
-  border-radius: 1rem;
-  background: #f8fafc;
-  border: 1px solid rgba(148, 163, 184, 0.24);
-  color: #334155;
+  background: var(--chimera-bg);
+  border: 1px solid var(--chimera-border);
+  color: var(--chimera-text-muted);
 }
 
 .status-box--error {
   display: grid;
   gap: 0.75rem;
   margin-bottom: 1rem;
-  background: #fef2f2;
-  border-color: rgba(239, 68, 68, 0.22);
-  color: #991b1b;
+  background: rgba(248, 113, 113, 0.08);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: var(--chimera-danger);
 }
 
 .status-box p {
@@ -144,9 +152,8 @@ ul {
   display: grid;
   gap: 1rem;
   padding: 1.25rem;
-  border-radius: 1.25rem;
-  background: #f8fafc;
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: var(--chimera-bg);
+  border: 1px solid var(--chimera-border);
 }
 
 .feed-card__meta {
@@ -158,31 +165,34 @@ ul {
 
 .feed-card__meta h3 {
   margin: 0;
-  color: #0f172a;
+  color: var(--chimera-text);
+  font-family: var(--font-display);
   font-size: 1rem;
 }
 
 .feed-card__meta p {
   margin: 0.35rem 0 0;
-  color: #64748b;
-  font-size: 0.92rem;
+  color: var(--chimera-text-muted);
+  font-size: 0.85rem;
+  font-family: var(--font-label);
 }
 
 .feed-card__stats {
   display: grid;
   justify-items: end;
   gap: 0.35rem;
-  color: #334155;
+  color: var(--chimera-text-muted);
   font-weight: 700;
+  font-family: var(--font-mono);
 }
 
 .feed-card__liked {
-  color: #0f766e;
+  color: var(--chimera-tertiary);
 }
 
 .feed-card__text {
   margin: 0;
-  color: #1e293b;
+  color: var(--chimera-text);
   line-height: 1.6;
   white-space: pre-wrap;
 }
@@ -191,7 +201,7 @@ ul {
   display: block;
   width: 100%;
   max-height: 24rem;
-  border-radius: 1rem;
+  border: 1px solid var(--chimera-border);
   object-fit: cover;
 }
 

@@ -7,30 +7,31 @@
 .auth-card {
   width: min(34rem, 100%);
   padding: 2rem;
-  border-radius: 1.8rem;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.1);
+  background: var(--chimera-surface);
+  border: 1px solid var(--chimera-border);
+  border-top: 2px solid var(--chimera-primary);
 }
 
 .eyebrow {
   margin: 0 0 0.5rem;
-  color: #0f766e;
+  color: var(--chimera-secondary);
+  font-family: var(--font-label);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 h1 {
   margin: 0;
-  font-size: clamp(2rem, 5vw, 3rem);
-  line-height: 0.98;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  line-height: 1.1;
+  color: var(--chimera-text);
 }
 
 .copy,
 .auth-switch {
-  color: #475569;
+  color: var(--chimera-text-muted);
   line-height: 1.6;
 }
 
@@ -46,21 +47,34 @@ label {
 }
 
 span {
-  color: #334155;
-  font-size: 0.94rem;
-  font-weight: 600;
+  color: var(--chimera-text-muted);
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 input {
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  border-radius: 0.95rem;
+  border: 1px solid var(--chimera-border);
   padding: 0.9rem 1rem;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--chimera-bg);
+  color: var(--chimera-text);
+  font-family: var(--font-mono);
+}
+
+input::placeholder {
+  color: var(--chimera-text-muted);
+}
+
+input:focus-visible {
+  border-color: var(--chimera-primary);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
 }
 
 input.is-invalid {
-  border-color: rgba(185, 28, 28, 0.55);
-  background: rgba(254, 242, 242, 0.95);
+  border-color: var(--chimera-danger);
+  background: rgba(248, 113, 113, 0.08);
 }
 
 .field-errors {
@@ -70,26 +84,33 @@ input.is-invalid {
 
 .inline-error {
   margin: 0;
-  color: #b91c1c;
-  font-size: 0.94rem;
+  color: var(--chimera-danger);
+  font-size: 0.88rem;
 }
 
 .primary-button {
   border: 0;
-  border-radius: 999px;
   padding: 0.95rem 1.2rem;
   cursor: pointer;
-  font-weight: 800;
-  color: white;
-  background: linear-gradient(135deg, #0f766e, #1d4ed8);
+  font-family: var(--font-label);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--chimera-on-primary);
+  background: var(--chimera-primary);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+
+.primary-button:hover:not(:disabled) {
+  background: var(--chimera-primary-light);
 }
 
 .primary-button:disabled {
   cursor: wait;
-  opacity: 0.75;
+  opacity: 0.65;
 }
 
 a {
-  color: #0f766e;
-  font-weight: 800;
+  color: var(--chimera-primary);
+  font-weight: 700;
 }
