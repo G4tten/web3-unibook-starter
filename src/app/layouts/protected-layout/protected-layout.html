@@ -1,16 +1,29 @@
 <div class="app-shell">
-  <header class="app-header">
+  <aside class="app-sidebar" aria-label="Navigazione principale">
     <a class="brand" routerLink="/home"><span class="brand-prompt">&gt;</span> TheTerminal</a>
 
-    <nav class="app-nav" aria-label="Navigazione principale">
-      <a routerLink="/home" routerLinkActive="nav-link--active" class="nav-link">Home</a>
-      <a routerLink="/profile" routerLinkActive="nav-link--active" class="nav-link">Profilo</a>
+    <nav class="sidebar-nav">
+      <a routerLink="/home" routerLinkActive="sidebar-link--active" class="sidebar-link">
+        <i class="pi pi-home" aria-hidden="true"></i>
+        <span>Home</span>
+      </a>
+      <a routerLink="/search" routerLinkActive="sidebar-link--active" class="sidebar-link">
+        <i class="pi pi-search" aria-hidden="true"></i>
+        <span>Cerca</span>
+      </a>
+      <a routerLink="/profile" routerLinkActive="sidebar-link--active" class="sidebar-link">
+        <i class="pi pi-user" aria-hidden="true"></i>
+        <span>Profilo</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
       @if (currentUser(); as user) {
       <p class="user-chip">{{ user.firstName }} {{ user.lastName }}</p>
       }
       <p-button label="Logout" severity="primary" [outlined]="true" size="small" (onClick)="confirmLogout()" />
-    </nav>
-  </header>
+    </div>
+  </aside>
 
   <main class="app-main">
     <router-outlet />
