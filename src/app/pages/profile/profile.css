@@ -1,0 +1,221 @@
+.profile-page {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.panel {
+  padding: 1.75rem;
+  background: var(--chimera-surface);
+  border: 1px solid var(--chimera-border);
+}
+
+.panel--identity {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.identity-main {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.avatar {
+  flex: none;
+  width: 6rem;
+  height: 6rem;
+  object-fit: cover;
+  border: 2px solid var(--chimera-primary);
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.35);
+}
+
+.avatar--placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--chimera-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  background: var(--chimera-bg);
+  text-transform: uppercase;
+}
+
+.identity-info {
+  flex: 1;
+  min-width: 14rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--chimera-secondary);
+  font-family: var(--font-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: var(--chimera-text);
+}
+
+h1 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+}
+
+.bio-display {
+  margin: 0.75rem 0 0;
+  color: var(--chimera-text-muted);
+  line-height: 1.6;
+  max-width: 34rem;
+}
+
+.identity-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 1rem 0 0;
+}
+
+.identity-meta dt {
+  color: var(--chimera-text-muted);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.identity-meta dd {
+  margin: 0.2rem 0 0;
+  color: var(--chimera-text);
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+
+.profile-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 32rem;
+}
+
+label {
+  display: grid;
+  gap: 0.45rem;
+}
+
+span {
+  color: var(--chimera-text-muted);
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+textarea,
+input[type='file'] {
+  border: 1px solid var(--chimera-border);
+  padding: 0.9rem 1rem;
+  background: var(--chimera-bg);
+  color: var(--chimera-text);
+  font-family: var(--font-mono);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 6rem;
+}
+
+textarea:focus-visible {
+  border-color: var(--chimera-primary);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+}
+
+textarea.is-invalid {
+  border-color: var(--chimera-danger);
+  background: rgba(248, 113, 113, 0.08);
+}
+
+.field-errors {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.inline-error {
+  margin: 0;
+  color: var(--chimera-danger);
+  font-size: 0.88rem;
+}
+
+.primary-button {
+  justify-self: start;
+  border: 0;
+  padding: 0.95rem 1.2rem;
+  cursor: pointer;
+  font-family: var(--font-label);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--chimera-on-primary);
+  background: var(--chimera-primary);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+
+.primary-button:hover:not(:disabled) {
+  background: var(--chimera-primary-light);
+}
+
+.primary-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.button-secondary {
+  border: 1px solid var(--chimera-border-strong);
+  padding: 0.7rem 1rem;
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--chimera-primary);
+  background: transparent;
+  cursor: pointer;
+}
+
+.button-secondary:hover {
+  border-color: var(--chimera-primary);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+}
+
+.status-box {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  background: var(--chimera-surface);
+  border: 1px solid var(--chimera-border);
+  color: var(--chimera-text-muted);
+}
+
+.status-box--error {
+  display: grid;
+  gap: 0.75rem;
+  background: rgba(248, 113, 113, 0.08);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: var(--chimera-danger);
+}
+
+.status-box p {
+  margin: 0;
+}

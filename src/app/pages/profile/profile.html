@@ -1,0 +1,104 @@
+<section class="profile-page" [attr.aria-busy]="isLoading()">
+  @if (isLoading() && !profile()) {
+  <p class="status-box" role="status">Caricamento profilo...</p>
+  } @else if (error()) {
+  <div class="status-box status-box--error" role="alert">
+    <p>{{ error() }}</p>
+    <button type="button" class="button-secondary" (click)="reload()">Riprova</button>
+  </div>
+  } @else if (isEmpty()) {
+  <p class="status-box" role="status">Nessun dato di profilo disponibile.</p>
+  } @else if (profile(); as user) {
+  <header class="panel panel--identity">
+    <div class="identity-main">
+      @if (user.avatarUrl) {
+      <img
+        class="avatar"
+        [ngSrc]="user.avatarUrl"
+        width="96"
+        height="96"
+        alt="Avatar di {{ user.firstName }} {{ user.lastName }}"
+      />
+      } @else {
+      <div class="avatar avatar--placeholder" aria-hidden="true">
+        {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
+      </div>
+      }
+
+      <div class="identity-info">
+        <p class="eyebrow">Profilo</p>
+        <h1>{{ user.firstName }} {{ user.lastName }}</h1>
+        <p class="bio-display">{{ user.bio || 'Nessuna bio inserita.' }}</p>
+
+        <dl class="identity-meta">
+          <div>
+            <dt>Data di nascita</dt>
+            <dd>{{ user.birthDate }}</dd>
+          </div>
+          <div>
+            <dt>Follower</dt>
+            <dd>{{ user.followersCount }}</dd>
+          </div>
+          <div>
+            <dt>Seguiti</dt>
+            <dd>{{ user.followingCount }}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <button type="button" class="button-secondary" (click)="toggleEditing()">
+      {{ isEditing() ? 'Chiudi' : 'Modifica profilo' }}
+    </button>
+  </header>
+
+  @if (isEditing()) {
+  <section class="panel" aria-labelledby="edit-heading">
+    <p class="eyebrow">Modifica</p>
+    <h2 id="edit-heading">Bio e foto profilo</h2>
+
+    <form class="profile-form" [formRoot]="form">
+      <label>
+        <span>Bio</span>
+        <textarea rows="4" [formField]="form.bio"
+          [class.is-invalid]="form.bio().touched() && form.bio().invalid()"
+          [attr.aria-invalid]="form.bio().touched() && form.bio().invalid() ? 'true' : null"></textarea>
+
+        @if (form.bio().touched() && form.bio().invalid()) {
+        <div class="field-errors">
+          @for (error of form.bio().errors(); track error) {
+          <p class="inline-error" role="alert">{{ error.message ?? 'Bio non valida.' }}</p>
+          }
+        </div>
+        }
+      </label>
+
+      <label>
+        <span>Foto profilo</span>
+        <input type="file" accept="image/*" (change)="onAvatarSelected($event)" />
+      </label>
+
+      @if (avatarError()) {
+      <div class="field-errors">
+        <p class="inline-error" role="alert">{{ avatarError() }}</p>
+      </div>
+      }
+
+      @if (form().errors().length) {
+      <div class="field-errors">
+        @for (error of form().errors(); track error) {
+        <p class="inline-error" role="alert">
+          {{ error.message ?? 'Impossibile salvare le modifiche.' }}
+        </p>
+        }
+      </div>
+      }
+
+      <button type="submit" class="primary-button" [disabled]="form().submitting() || uploading()">
+        {{ form().submitting() || uploading() ? 'Salvataggio in corso...' : 'Salva modifiche' }}
+      </button>
+    </form>
+  </section>
+  }
+  }
+</section>
