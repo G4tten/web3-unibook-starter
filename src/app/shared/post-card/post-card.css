@@ -47,14 +47,6 @@
   white-space: pre-wrap;
 }
 
-.post-card__image {
-  display: block;
-  width: 100%;
-  max-height: 24rem;
-  border: 1px solid var(--chimera-border);
-  object-fit: cover;
-}
-
 @media (max-width: 720px) {
   .post-card__meta {
     flex-direction: column;

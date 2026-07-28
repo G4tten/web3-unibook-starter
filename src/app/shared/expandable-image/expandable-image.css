@@ -1,0 +1,75 @@
+.expandable-image-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--chimera-border);
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.expandable-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(2, 6, 23, 0.9);
+  padding: 2rem;
+  z-index: 1000;
+}
+
+.lightbox-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+}
+
+.lightbox-image {
+  position: relative;
+  z-index: 1;
+  display: block;
+  max-width: min(90vw, 60rem);
+  max-height: 88vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid var(--chimera-border-strong);
+  pointer-events: none;
+}
+
+.lightbox-close {
+  position: fixed;
+  z-index: 2;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--chimera-border-strong);
+  background: var(--chimera-surface);
+  color: var(--chimera-text);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  border-color: var(--chimera-primary);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+}
+
+.lightbox-close:focus-visible,
+.expandable-image-trigger:focus-visible {
+  outline: 2px solid var(--chimera-primary);
+  outline-offset: 2px;
+}

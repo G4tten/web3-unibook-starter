@@ -81,8 +81,8 @@
 
           <p class="feed-card__text">{{ post.text }}</p>
 
-          @if (post.imageUrl) {
-          <img class="feed-card__image" [src]="post.imageUrl"
+          @if (post.imageUrl; as imageUrl) {
+          <app-expandable-image [src]="imageUrl"
             [alt]="'Immagine del post di ' + post.author.firstName + ' ' + post.author.lastName" />
           }
         </article>

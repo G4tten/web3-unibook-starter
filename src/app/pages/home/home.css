@@ -197,14 +197,6 @@ ul {
   white-space: pre-wrap;
 }
 
-.feed-card__image {
-  display: block;
-  width: 100%;
-  max-height: 24rem;
-  border: 1px solid var(--chimera-border);
-  object-fit: cover;
-}
-
 @media (max-width: 820px) {
   .grid {
     grid-template-columns: 1fr;
