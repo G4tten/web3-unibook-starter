@@ -1,13 +1,13 @@
 <div class="app-shell">
   <header class="app-header">
-    <a class="brand" routerLink="/home">UniBook Starter</a>
+    <a class="brand" routerLink="/home"><span class="brand-prompt">&gt;</span> TheTerminal</a>
 
     <nav class="app-nav" aria-label="Navigazione principale">
       <a routerLink="/home" routerLinkActive="nav-link--active" class="nav-link">Home</a>
       @if (currentUser(); as user) {
       <p class="user-chip">{{ user.firstName }} {{ user.lastName }}</p>
       }
-      <p-button label="Logout" severity="contrast" size="small" (onClick)="confirmLogout()" />
+      <p-button label="Logout" severity="primary" [outlined]="true" size="small" (onClick)="confirmLogout()" />
     </nav>
   </header>
 

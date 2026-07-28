@@ -12,14 +12,24 @@
   width: min(72rem, 100%);
   margin: 0 auto;
   padding: 1rem 0;
+  border-bottom: 1px solid var(--chimera-border);
 }
 
 .brand {
-  color: #0f172a;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  color: var(--chimera-text);
   text-decoration: none;
-  font-size: 1.1rem;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
   letter-spacing: 0.02em;
+}
+
+.brand-prompt {
+  color: var(--chimera-primary);
+  font-family: var(--font-mono);
 }
 
 .auth-main {
