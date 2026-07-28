@@ -146,6 +146,8 @@ ul {
 .feed-list {
   display: grid;
   gap: 1rem;
+  width: min(38rem, 100%);
+  margin: 0 auto;
 }
 
 .feed-card {
