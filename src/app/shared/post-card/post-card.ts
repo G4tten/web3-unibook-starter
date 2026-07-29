@@ -24,11 +24,46 @@ export class PostCard {
 
   readonly post = input.required<Post>();
   readonly deleted = output<string>();
+  readonly updated = output<Post>();
 
   protected readonly deleting = signal(false);
+  protected readonly liking = signal(false);
   protected readonly canDelete = computed(
     () => this.post().author.id === this.authService.currentUser()?.id,
   );
+
+  protected async toggleLike(): Promise<void> {
+    if (this.liking()) {
+      return;
+    }
+
+    const current = this.post();
+    const optimistic: Post = {
+      ...current,
+      isLiked: !current.isLiked,
+      likesCount: current.likesCount + (current.isLiked ? -1 : 1),
+    };
+
+    this.liking.set(true);
+    this.updated.emit(optimistic);
+
+    try {
+      if (current.isLiked) {
+        await firstValueFrom(this.postsApiService.unlike(current.id));
+      } else {
+        await firstValueFrom(this.postsApiService.like(current.id));
+      }
+    } catch (error: unknown) {
+      this.updated.emit(current);
+      this.messageService.add({
+        severity: 'error',
+        summary: 'Operazione non riuscita',
+        detail: extractHttpErrorMessage(error, 'Impossibile aggiornare il like.'),
+      });
+    } finally {
+      this.liking.set(false);
+    }
+  }
 
   protected confirmDelete(): void {
     this.confirmationService.confirm({

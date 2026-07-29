@@ -61,8 +61,49 @@
   font-family: var(--font-mono);
 }
 
-.post-card__liked {
-  color: var(--chimera-tertiary);
+.post-card__like-count {
+  font-size: 0.85rem;
+}
+
+.post-card__like-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--chimera-border-strong);
+  padding: 0;
+  color: var(--chimera-text-muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.post-card__like-toggle:hover:not(:disabled) {
+  border-color: var(--chimera-danger);
+  color: var(--chimera-danger);
+}
+
+.post-card__like-toggle:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.post-card__heart-icon path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.45;
+  stroke-linejoin: miter;
+  transition: fill 0.15s ease;
+}
+
+.post-card__like-toggle--active {
+  border-color: var(--chimera-danger);
+  color: var(--chimera-danger);
+  filter: drop-shadow(0 0 6px rgba(248, 113, 113, 0.65));
+}
+
+.post-card__like-toggle--active .post-card__heart-icon path {
+  fill: currentColor;
 }
 
 .post-card__text {
@@ -74,7 +115,9 @@
 
 .post-card__actions {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .button-danger {
