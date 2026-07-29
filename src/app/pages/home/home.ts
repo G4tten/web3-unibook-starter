@@ -2,11 +2,12 @@ import { Component, inject, OnInit } from '@angular/core';
 
 import { AuthService } from '../../core/auth/auth.service';
 import { ExpandableImage } from '../../shared/expandable-image/expandable-image';
+import { CreatePost } from './create-post/create-post';
 import { FeedService } from './feed.service';
 
 @Component({
   selector: 'app-home',
-  imports: [ExpandableImage],
+  imports: [ExpandableImage, CreatePost],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
