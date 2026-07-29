@@ -6,6 +6,7 @@ import { UsersApiService } from '../../core/api/users-api.service';
 import { Post } from '../../core/api/models/post.types';
 import { UserPublic } from '../../core/api/models/user.types';
 import { extractHttpErrorMessage } from '../../core/http/extract-http-error-message';
+import { sortPostsByDateDesc } from '../../core/api/sort-posts';
 
 @Injectable({ providedIn: 'root' })
 export class PublicProfileService {
@@ -46,8 +47,12 @@ export class PublicProfileService {
       )
       .subscribe(({ profile, posts }) => {
         this.profileState.set(profile);
-        this.postsState.set(posts);
+        this.postsState.set(sortPostsByDateDesc(posts));
       });
+  }
+
+  removePost(postId: string): void {
+    this.postsState.update((posts) => posts.filter((post) => post.id !== postId));
   }
 
   async toggleFollow(): Promise<void> {
