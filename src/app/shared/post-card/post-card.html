@@ -1,8 +1,24 @@
 <article class="post-card">
   <div class="post-card__meta">
-    <div>
-      <h3>{{ post().author.firstName }} {{ post().author.lastName }}</h3>
-      <p>{{ post().createdAt }}</p>
+    <div class="post-card__author">
+      @if (post().author.avatarUrl; as avatarUrl) {
+      <img
+        class="post-card__avatar"
+        [ngSrc]="avatarUrl"
+        width="40"
+        height="40"
+        alt="Avatar di {{ post().author.firstName }} {{ post().author.lastName }}"
+      />
+      } @else {
+      <div class="post-card__avatar post-card__avatar--placeholder" aria-hidden="true">
+        {{ post().author.firstName.charAt(0) }}{{ post().author.lastName.charAt(0) }}
+      </div>
+      }
+
+      <div>
+        <h3>{{ post().author.firstName }} {{ post().author.lastName }}</h3>
+        <p>{{ post().createdAt }}</p>
+      </div>
     </div>
 
     <div class="post-card__stats">
@@ -21,5 +37,18 @@
     [src]="imageUrl"
     [alt]="'Immagine del post di ' + post().author.firstName + ' ' + post().author.lastName"
   />
+  }
+
+  @if (canDelete()) {
+  <div class="post-card__actions">
+    <button
+      type="button"
+      class="button-danger"
+      [disabled]="deleting()"
+      (click)="confirmDelete()"
+    >
+      {{ deleting() ? 'Eliminazione in corso...' : 'Elimina post' }}
+    </button>
+  </div>
   }
 </article>
