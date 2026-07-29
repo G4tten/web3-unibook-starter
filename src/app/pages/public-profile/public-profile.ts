@@ -55,6 +55,10 @@ export class PublicProfile {
     }
   }
 
+  protected onPostDeleted(postId: string): void {
+    this.publicProfileService.removePost(postId);
+  }
+
   protected async onToggleFollow(): Promise<void> {
     try {
       await this.publicProfileService.toggleFollow();

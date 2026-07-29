@@ -13,14 +13,39 @@
   gap: 1rem;
 }
 
-.post-card__meta h3 {
+.post-card__author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.post-card__avatar {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: cover;
+  border: 2px solid var(--chimera-primary);
+}
+
+.post-card__avatar--placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--chimera-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  background: var(--chimera-bg);
+  text-transform: uppercase;
+}
+
+.post-card__author h3 {
   margin: 0;
   color: var(--chimera-text);
   font-family: var(--font-display);
   font-size: 1rem;
 }
 
-.post-card__meta p {
+.post-card__author p {
   margin: 0.35rem 0 0;
   color: var(--chimera-text-muted);
   font-size: 0.85rem;
@@ -45,6 +70,34 @@
   color: var(--chimera-text);
   line-height: 1.6;
   white-space: pre-wrap;
+}
+
+.post-card__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.button-danger {
+  border: 1px solid var(--chimera-danger);
+  padding: 0.55rem 0.9rem;
+  font: inherit;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--chimera-danger);
+  background: transparent;
+  cursor: pointer;
+}
+
+.button-danger:hover:not(:disabled) {
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.button-danger:disabled {
+  opacity: 0.55;
+  cursor: wait;
 }
 
 @media (max-width: 720px) {

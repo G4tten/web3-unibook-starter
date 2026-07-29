@@ -5,6 +5,7 @@ import { catchError, finalize } from 'rxjs/operators';
 import { FeedApiService } from '../../core/api/feed-api.service';
 import { Post } from '../../core/api/models/post.types';
 import { extractHttpErrorMessage } from '../../core/http/extract-http-error-message';
+import { sortPostsByDateDesc } from '../../core/api/sort-posts';
 
 @Injectable({ providedIn: 'root' })
 export class FeedService {
@@ -36,11 +37,15 @@ export class FeedService {
         }),
       )
       .subscribe((posts) => {
-        this.postsState.set(posts);
+        this.postsState.set(sortPostsByDateDesc(posts));
       });
   }
 
   addPost(post: Post): void {
     this.postsState.update((posts) => [post, ...posts]);
+  }
+
+  removePost(postId: string): void {
+    this.postsState.update((posts) => posts.filter((post) => post.id !== postId));
   }
 }

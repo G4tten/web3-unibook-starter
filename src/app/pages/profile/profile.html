@@ -100,5 +100,20 @@
     </form>
   </section>
   }
+
+  <section class="panel" aria-labelledby="posts-heading">
+    <p class="eyebrow">Post</p>
+    <h2 id="posts-heading">I tuoi post</h2>
+
+    @if (posts().length) {
+    <div class="post-list">
+      @for (post of posts(); track post.id) {
+      <app-post-card [post]="post" (deleted)="onPostDeleted($event)" />
+      }
+    </div>
+    } @else {
+    <p class="status-box" role="status">Non hai ancora pubblicato nessun post.</p>
+    }
+  </section>
   }
 </section>
