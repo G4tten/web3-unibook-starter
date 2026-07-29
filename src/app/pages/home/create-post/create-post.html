@@ -1,0 +1,47 @@
+<form class="create-post-form" [formRoot]="form">
+  <label>
+    <span>A cosa stai pensando?</span>
+    <textarea
+      rows="3"
+      [formField]="form.text"
+      placeholder="Scrivi qualcosa..."
+      [class.is-invalid]="form.text().touched() && form.text().invalid()"
+      [attr.aria-invalid]="form.text().touched() && form.text().invalid() ? 'true' : null"
+    ></textarea>
+
+    <p class="char-counter" [class.char-counter--over]="textLength() > maxTextLength" aria-live="polite">
+      {{ textLength() }} / {{ maxTextLength }}
+    </p>
+
+    @if (form.text().touched() && form.text().invalid()) {
+    <div class="field-errors">
+      @for (error of form.text().errors(); track error) {
+      <p class="inline-error" role="alert">{{ error.message ?? 'Testo del post non valido.' }}</p>
+      }
+    </div>
+    }
+  </label>
+
+  <label>
+    <span>Immagine opzionale</span>
+    <input type="file" accept="image/*" (change)="onImageSelected($event)" #fileInput />
+  </label>
+
+  @if (imageError()) {
+  <div class="field-errors">
+    <p class="inline-error" role="alert">{{ imageError() }}</p>
+  </div>
+  }
+
+  @if (form().errors().length) {
+  <div class="field-errors">
+    @for (error of form().errors(); track error) {
+    <p class="inline-error" role="alert">{{ error.message ?? 'Impossibile pubblicare il post.' }}</p>
+    }
+  </div>
+  }
+
+  <button type="submit" class="primary-button" [disabled]="form().submitting() || uploading()">
+    {{ form().submitting() || uploading() ? 'Pubblicazione in corso...' : 'Pubblica' }}
+  </button>
+</form>
