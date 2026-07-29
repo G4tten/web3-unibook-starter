@@ -1,13 +1,13 @@
 import { Component, inject, OnInit } from '@angular/core';
 
 import { AuthService } from '../../core/auth/auth.service';
-import { ExpandableImage } from '../../shared/expandable-image/expandable-image';
+import { PostCard } from '../../shared/post-card/post-card';
 import { CreatePost } from './create-post/create-post';
 import { FeedService } from './feed.service';
 
 @Component({
   selector: 'app-home',
-  imports: [ExpandableImage, CreatePost],
+  imports: [PostCard, CreatePost],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
@@ -27,5 +27,9 @@ export class Home implements OnInit {
 
   protected reloadFeed(): void {
     this.feedService.loadFeed();
+  }
+
+  protected onPostDeleted(postId: string): void {
+    this.feedService.removePost(postId);
   }
 }
