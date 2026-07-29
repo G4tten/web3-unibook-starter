@@ -1,75 +1,47 @@
 <section class="home-page">
   @if (currentUser(); as user) {
-  <header class="panel panel--full">
+  <header class="panel">
     <p class="eyebrow">Home</p>
-    <h1>Ciao, {{ user.firstName }}</h1>
-    <p class="copy">
-      Qui trovi la sessione attiva e il feed personale con i post tuoi e delle persone che segui.
-    </p>
+    <h1>Ciao, {{ user.firstName }}! TheTerminal ti da il benvenuto!</h1>
+
+    <app-create-post />
   </header>
 
-  <div class="grid">
-    <article class="panel">
-      <h2>Sessione attiva</h2>
-      <dl>
-        <div>
-          <dt>Nome</dt>
-          <dd>{{ user.firstName }} {{ user.lastName }}</dd>
-        </div>
-        <div>
-          <dt>Email</dt>
-          <dd>{{ user.email }}</dd>
-        </div>
-        <div>
-          <dt>Data di nascita</dt>
-          <dd>{{ user.birthDate }}</dd>
-        </div>
-        <div>
-          <dt>ID utente</dt>
-          <dd>{{ user.id }}</dd>
-        </div>
-      </dl>
-    </article>
-
-    <section class="panel panel--full" aria-labelledby="feed-heading" [attr.aria-busy]="isFeedLoading()">
-      <div class="panel-header">
-        <div>
-          <p class="eyebrow">Feed</p>
-          <h2 id="feed-heading">Aggiornamenti recenti</h2>
-        </div>
-
-        <button type="button" class="button-secondary" (click)="reloadFeed()" [disabled]="isFeedLoading()">
-          Aggiorna
-        </button>
+  <section class="panel" aria-labelledby="feed-heading" [attr.aria-busy]="isFeedLoading()">
+    <div class="panel-header">
+      <div>
+        <p class="eyebrow">Feed</p>
       </div>
 
-      <app-create-post />
+      <button type="button" class="button-secondary" (click)="reloadFeed()" [disabled]="isFeedLoading()">
+        Aggiorna
+      </button>
+    </div>
 
-      @if (isFeedLoading() && feedPosts().length) {
-      <p class="status-inline" role="status">Aggiornamento in corso...</p>
-      }
+    @if (isFeedLoading() && feedPosts().length) {
+    <p class="status-inline" role="status">Aggiornamento in corso...</p>
+    }
 
-      @if (feedError()) {
-      <div class="status-box status-box--error" role="alert">
-        <p>{{ feedError() }}</p>
-        <button type="button" class="button-secondary" (click)="reloadFeed()" [disabled]="isFeedLoading()">
-          Riprova
-        </button>
-      </div>
-      }
+    @if (feedError()) {
+    <div class="status-box status-box--error" role="alert">
+      <p>{{ feedError() }}</p>
+      <button type="button" class="button-secondary" (click)="reloadFeed()" [disabled]="isFeedLoading()">
+        Riprova
+      </button>
+    </div>
+    }
 
-      @if (isFeedLoading() && !feedPosts().length) {
-      <p class="status-box" role="status">Caricamento feed...</p>
-      } @else if (isFeedEmpty()) {
-      <p class="status-box" role="status">Il feed è vuoto. Segui qualcuno o pubblica il tuo primo post.</p>
-      } @else if (feedPosts().length) {
-      <div class="feed-list">
-        @for (post of feedPosts(); track post.id) {
-        <app-post-card [post]="post" (deleted)="onPostDeleted($event)" (updated)="onPostUpdated($event)" />
-        }
-      </div>
+    @if (isFeedLoading() && !feedPosts().length) {
+    <p class="status-box" role="status">Caricamento feed...</p>
+    } @else if (isFeedEmpty()) {
+    <p class="status-box" role="status">Il feed è vuoto. Segui qualcuno o pubblica il tuo primo post.</p>
+    } @else if (feedPosts().length) {
+    <div class="feed-list">
+      @for (post of feedPosts(); track post.id) {
+      <app-post-card [post]="post" (deleted)="onPostDeleted($event)" (updated)="onPostUpdated($event)" />
       }
-    </section>
-  </div>
+    </div>
+    }
+  </section>
   }
 </section>

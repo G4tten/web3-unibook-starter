@@ -17,7 +17,7 @@
 
       <div>
         <h3>{{ post().author.firstName }} {{ post().author.lastName }}</h3>
-        <p>{{ post().createdAt }}</p>
+        <p>{{ post().createdAt | date: 'dd/MM/yyyy HH:mm' }}</p>
       </div>
     </div>
 
