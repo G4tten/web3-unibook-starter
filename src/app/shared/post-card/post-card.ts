@@ -1,4 +1,4 @@
-import { NgOptimizedImage } from '@angular/common';
+import { DatePipe, NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { firstValueFrom } from 'rxjs';
@@ -11,7 +11,7 @@ import { ExpandableImage } from '../expandable-image/expandable-image';
 
 @Component({
   selector: 'app-post-card',
-  imports: [NgOptimizedImage, ExpandableImage],
+  imports: [NgOptimizedImage, DatePipe, ExpandableImage],
   templateUrl: './post-card.html',
   styleUrl: './post-card.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
