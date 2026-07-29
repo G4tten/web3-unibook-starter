@@ -39,4 +39,8 @@ export class FeedService {
         this.postsState.set(posts);
       });
   }
+
+  addPost(post: Post): void {
+    this.postsState.update((posts) => [post, ...posts]);
+  }
 }

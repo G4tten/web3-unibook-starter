@@ -1,0 +1,93 @@
+.create-post-form {
+  display: grid;
+  gap: 1rem;
+}
+
+label {
+  display: grid;
+  gap: 0.45rem;
+}
+
+span {
+  color: var(--chimera-text-muted);
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+textarea,
+input[type='file'] {
+  border: 1px solid var(--chimera-border);
+  padding: 0.9rem 1rem;
+  background: var(--chimera-bg);
+  color: var(--chimera-text);
+  font-family: var(--font-mono);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 5rem;
+}
+
+textarea::placeholder {
+  color: var(--chimera-text-muted);
+}
+
+textarea:focus-visible {
+  border-color: var(--chimera-primary);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+}
+
+textarea.is-invalid {
+  border-color: var(--chimera-danger);
+  background: rgba(248, 113, 113, 0.08);
+}
+
+.char-counter {
+  margin: 0;
+  justify-self: end;
+  color: var(--chimera-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.char-counter--over {
+  color: var(--chimera-danger);
+  font-weight: 700;
+}
+
+.field-errors {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.inline-error {
+  margin: 0;
+  color: var(--chimera-danger);
+  font-size: 0.88rem;
+}
+
+.primary-button {
+  justify-self: start;
+  border: 0;
+  padding: 0.85rem 1.2rem;
+  cursor: pointer;
+  font-family: var(--font-label);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--chimera-on-primary);
+  background: var(--chimera-primary);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+
+.primary-button:hover:not(:disabled) {
+  background: var(--chimera-primary-light);
+}
+
+.primary-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}

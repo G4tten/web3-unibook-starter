@@ -143,6 +143,12 @@ ul {
   margin: 0;
 }
 
+app-create-post {
+  display: block;
+  width: min(38rem, 100%);
+  margin: 0 auto 1.5rem;
+}
+
 .feed-list {
   display: grid;
   gap: 1rem;
