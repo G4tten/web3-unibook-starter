@@ -22,11 +22,7 @@
     </div>
 
     <div class="post-card__stats">
-      <span>{{ post().likesCount }} like</span>
-
-      @if (post().isLiked) {
-      <span class="post-card__liked">Ti piace</span>
-      }
+      <span class="post-card__like-count">{{ post().likesCount }} like</span>
     </div>
   </div>
 
@@ -39,16 +35,27 @@
   />
   }
 
-  @if (canDelete()) {
   <div class="post-card__actions">
     <button
       type="button"
-      class="button-danger"
-      [disabled]="deleting()"
-      (click)="confirmDelete()"
+      class="post-card__like-toggle"
+      [class.post-card__like-toggle--active]="post().isLiked"
+      [attr.aria-pressed]="post().isLiked"
+      [attr.aria-label]="post().isLiked ? 'Togli mi piace' : 'Metti mi piace'"
+      [disabled]="liking()"
+      (click)="toggleLike()"
     >
+      <svg class="post-card__heart-icon" viewBox="0 0 14 12" width="21" height="18" aria-hidden="true" focusable="false">
+        <path
+          d="M2,0 L6,0 L6,2 L8,2 L8,0 L12,0 L12,2 L14,2 L14,6 L12,6 L12,8 L10,8 L10,10 L8,10 L8,12 L6,12 L6,10 L4,10 L4,8 L2,8 L2,6 L0,6 L0,2 L2,2 Z"
+        />
+      </svg>
+    </button>
+
+    @if (canDelete()) {
+    <button type="button" class="button-danger" [disabled]="deleting()" (click)="confirmDelete()">
       {{ deleting() ? 'Eliminazione in corso...' : 'Elimina post' }}
     </button>
+    }
   </div>
-  }
 </article>
