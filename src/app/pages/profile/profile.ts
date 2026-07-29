@@ -13,6 +13,7 @@ import { firstValueFrom } from 'rxjs';
 
 import { MediaApiService } from '../../core/api/media-api.service';
 import { extractHttpErrorMessage } from '../../core/http/extract-http-error-message';
+import { PostCard } from '../../shared/post-card/post-card';
 import { ProfileService } from './profile.service';
 
 interface ProfileFormModel {
@@ -21,7 +22,7 @@ interface ProfileFormModel {
 
 @Component({
   selector: 'app-profile',
-  imports: [FormField, FormRoot, NgOptimizedImage],
+  imports: [FormField, FormRoot, NgOptimizedImage, PostCard],
   templateUrl: './profile.html',
   styleUrl: './profile.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -32,6 +33,7 @@ export class Profile implements OnInit {
   private readonly messageService = inject(MessageService);
 
   protected readonly profile = this.profileService.profile;
+  protected readonly posts = this.profileService.posts;
   protected readonly isLoading = this.profileService.isLoading;
   protected readonly error = this.profileService.error;
   protected readonly isEmpty = this.profileService.isEmpty;
@@ -152,5 +154,9 @@ export class Profile implements OnInit {
 
     this.selectedAvatar.set(file);
     this.avatarError.set(null);
+  }
+
+  protected onPostDeleted(postId: string): void {
+    this.profileService.removePost(postId);
   }
 }

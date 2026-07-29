@@ -49,6 +49,13 @@
   min-width: 14rem;
 }
 
+.post-list {
+  display: grid;
+  gap: 1rem;
+  width: min(38rem, 100%);
+  margin: 0 auto;
+}
+
 .eyebrow {
   margin: 0 0 0.5rem;
   color: var(--chimera-secondary);
