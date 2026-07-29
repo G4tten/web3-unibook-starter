@@ -1,6 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 
 import { AuthService } from '../../core/auth/auth.service';
+import { Post } from '../../core/api/models/post.types';
 import { PostCard } from '../../shared/post-card/post-card';
 import { CreatePost } from './create-post/create-post';
 import { FeedService } from './feed.service';
@@ -31,5 +32,9 @@ export class Home implements OnInit {
 
   protected onPostDeleted(postId: string): void {
     this.feedService.removePost(postId);
+  }
+
+  protected onPostUpdated(post: Post): void {
+    this.feedService.updatePost(post);
   }
 }

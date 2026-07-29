@@ -6,6 +6,7 @@ import { MessageService } from 'primeng/api';
 import { map } from 'rxjs';
 
 import { AuthService } from '../../core/auth/auth.service';
+import { Post } from '../../core/api/models/post.types';
 import { extractHttpErrorMessage } from '../../core/http/extract-http-error-message';
 import { PostCard } from '../../shared/post-card/post-card';
 import { PublicProfileService } from './public-profile.service';
@@ -57,6 +58,10 @@ export class PublicProfile {
 
   protected onPostDeleted(postId: string): void {
     this.publicProfileService.removePost(postId);
+  }
+
+  protected onPostUpdated(post: Post): void {
+    this.publicProfileService.updatePost(post);
   }
 
   protected async onToggleFollow(): Promise<void> {

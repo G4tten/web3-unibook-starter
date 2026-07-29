@@ -65,7 +65,7 @@
       } @else if (feedPosts().length) {
       <div class="feed-list">
         @for (post of feedPosts(); track post.id) {
-        <app-post-card [post]="post" (deleted)="onPostDeleted($event)" />
+        <app-post-card [post]="post" (deleted)="onPostDeleted($event)" (updated)="onPostUpdated($event)" />
         }
       </div>
       }

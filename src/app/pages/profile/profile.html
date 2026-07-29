@@ -108,7 +108,7 @@
     @if (posts().length) {
     <div class="post-list">
       @for (post of posts(); track post.id) {
-      <app-post-card [post]="post" (deleted)="onPostDeleted($event)" />
+      <app-post-card [post]="post" (deleted)="onPostDeleted($event)" (updated)="onPostUpdated($event)" />
       }
     </div>
     } @else {

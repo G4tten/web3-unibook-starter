@@ -55,6 +55,10 @@ export class PublicProfileService {
     this.postsState.update((posts) => posts.filter((post) => post.id !== postId));
   }
 
+  updatePost(post: Post): void {
+    this.postsState.update((posts) => posts.map((p) => (p.id === post.id ? post : p)));
+  }
+
   async toggleFollow(): Promise<void> {
     const current = this.profileState();
     if (!current || this.followPendingState()) {

@@ -12,6 +12,7 @@ import { MessageService } from 'primeng/api';
 import { firstValueFrom } from 'rxjs';
 
 import { MediaApiService } from '../../core/api/media-api.service';
+import { Post } from '../../core/api/models/post.types';
 import { extractHttpErrorMessage } from '../../core/http/extract-http-error-message';
 import { PostCard } from '../../shared/post-card/post-card';
 import { ProfileService } from './profile.service';
@@ -158,5 +159,9 @@ export class Profile implements OnInit {
 
   protected onPostDeleted(postId: string): void {
     this.profileService.removePost(postId);
+  }
+
+  protected onPostUpdated(post: Post): void {
+    this.profileService.updatePost(post);
   }
 }

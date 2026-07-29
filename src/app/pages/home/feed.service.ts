@@ -48,4 +48,8 @@ export class FeedService {
   removePost(postId: string): void {
     this.postsState.update((posts) => posts.filter((post) => post.id !== postId));
   }
+
+  updatePost(post: Post): void {
+    this.postsState.update((posts) => posts.map((p) => (p.id === post.id ? post : p)));
+  }
 }
